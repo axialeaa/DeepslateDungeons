@@ -7,22 +7,18 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import survivalblock.atmosphere.registrar.Registrant;
+
+import java.util.function.Function;
 
 import static com.axialeaa.deepslate_dungeons.registry.ModBlocks.*;
 
 public class DeepslateDungeons implements ModInitializer {
 
 	public static final String MOD_ID = "deepslate-dungeons";
-	public static final String MOD_NAME = "Deepslate Dungeons";
-
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);
 
 	@Override
 	public void onInitialize() {
-		LOGGER.info("{} initialized! Deep are the dungeons that bear the dragons...", MOD_NAME);
-
 		ModBlocks.init();
 		ModGameRules.init();
 
@@ -37,6 +33,10 @@ public class DeepslateDungeons implements ModInitializer {
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	public static <R extends Registrant<?>> R createRegistrant(Function<String, R> registrant) {
+		return registrant.apply(MOD_ID);
 	}
 
 }

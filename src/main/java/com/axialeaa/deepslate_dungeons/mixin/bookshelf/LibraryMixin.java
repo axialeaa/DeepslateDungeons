@@ -31,16 +31,26 @@ public abstract class LibraryMixin extends StructurePiece {
     }
 
     @WrapOperation(method = "postProcess", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$Library;generateBox(Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;IIIIIILnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Z)V"))
-    private void convertOuterBookshelvesToChiseled(StrongholdPieces.Library instance, WorldGenLevel worldGenLevel, BoundingBox boundingBox, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, BlockState blockState, BlockState blockState2, boolean b, Operation<Void> original, @Local(argsOnly = true, name = "random") RandomSource random) {
+    private void convertOuterBookshelvesToChiseled(
+		StrongholdPieces.Library instance,
+		WorldGenLevel worldGenLevel,
+		BoundingBox boundingBox,
+		int minX, int minY, int minZ,
+		int maxX, int maxY, int maxZ,
+		BlockState blockState,
+		BlockState blockState2,
+		boolean b,
+		Operation<Void> original,
+		@Local(argsOnly = true, name = "random") RandomSource random
+	) {
         GameRules gameRules = worldGenLevel.getLevel().getGameRules();
         boolean enabled = gameRules.get(ModGameRules.CHISELED_BOOKSHELVES_IN_LIBRARY);
 
         if (isOuterBookshelf(minX) && blockState.is(Blocks.BOOKSHELF) && enabled) {
             this.generateBookshelfBox(worldGenLevel, boundingBox, minX, minY, minZ, maxX, maxY, maxZ, random);
-            return;
-        }
-
-        original.call(instance, worldGenLevel, boundingBox, minX, minY, minZ, maxX, maxY, maxZ, blockState, blockState2, b);
+        } else {
+			original.call(instance, worldGenLevel, boundingBox, minX, minY, minZ, maxX, maxY, maxZ, blockState, blockState2, b);
+		}
     }
 
     @Unique

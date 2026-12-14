@@ -9,7 +9,8 @@ import survivalblock.atmosphere.registrar.GameRuleRegistrant;
 public final class ModGameRules {
 
     private static final GameRuleCategory CATEGORY = GameRuleCategory.register(DeepslateDungeons.id("gamerule_category"));
-	private static final GameRuleRegistrant REGISTRANT = new GameRuleRegistrant(DeepslateDungeons.MOD_ID).specifyDefaultCategory(CATEGORY);
+	private static final GameRuleRegistrant REGISTRANT = DeepslateDungeons.createRegistrant(GameRuleRegistrant::new)
+		.specifyDefaultCategory(CATEGORY);
 
     public static final GameRule<Integer> STRONGHOLD_ROOM_Y_THRESHOLD = REGISTRANT.register("stronghold_room_y_threshold", GameRuleBuilder.forInteger(0));
     public static final GameRule<Integer> DUNGEON_ORIGIN_Y_THRESHOLD = REGISTRANT.register("dungeon_origin_y_threshold", GameRuleBuilder.forInteger(0));

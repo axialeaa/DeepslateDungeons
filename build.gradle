@@ -70,7 +70,7 @@ dependencies {
     minecraft("com.mojang:minecraft:$mcVersion")
 
     implementation("net.fabricmc:fabric-loader:${loader_version}")
-    implementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}+$mcVersion")
+    implementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
     implementation("com.terraformersmc:modmenu:${modmenu_version}")
     implementation(include("maven.modrinth:registrar:${project.registrar_version}"))
 }

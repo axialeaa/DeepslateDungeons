@@ -1,9 +1,11 @@
 package com.axialeaa.deepslate_dungeons.registry;
 
 import com.axialeaa.deepslate_dungeons.DeepslateDungeons;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.InfestedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import survivalblock.atmosphere.registrar.BlockRegistrant;
@@ -16,23 +18,23 @@ import static net.minecraft.world.level.block.Blocks.*;
 @ConstructBlock
 public final class ModBlocks {
 
-	private static final BlockRegistrant REGISTRANT = new BlockRegistrant(DeepslateDungeons.MOD_ID);
+	private static final BlockRegistrant REGISTRANT = DeepslateDungeons.createRegistrant(BlockRegistrant::new);
 
 	@ConstructItem
     public static final BlockPresenter<InfestedBlock>
-		INFESTED_COBBLED_DEEPSLATE = infestedDeepslate(COBBLED_DEEPSLATE, SoundType.DEEPSLATE),
-		INFESTED_DEEPSLATE_BRICKS = infestedDeepslate(DEEPSLATE_BRICKS, SoundType.DEEPSLATE_BRICKS),
-		INFESTED_CRACKED_DEEPSLATE_BRICKS = infestedDeepslate(CRACKED_DEEPSLATE_BRICKS, SoundType.DEEPSLATE_BRICKS),
-		INFESTED_CHISELED_DEEPSLATE = infestedDeepslate(CHISELED_DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+		INFESTED_COBBLED_DEEPSLATE = infestedDeepslate(COBBLED_DEEPSLATE, BlockSoundSets.DEEPSLATE),
+		INFESTED_DEEPSLATE_BRICKS = infestedDeepslate(DEEPSLATE_BRICKS, BlockSoundSets.DEEPSLATE_BRICKS),
+		INFESTED_CRACKED_DEEPSLATE_BRICKS = infestedDeepslate(CRACKED_DEEPSLATE_BRICKS, BlockSoundSets.DEEPSLATE_BRICKS),
+		INFESTED_CHISELED_DEEPSLATE = infestedDeepslate(CHISELED_DEEPSLATE, BlockSoundSets.DEEPSLATE_BRICKS);
 
 	private ModBlocks() {}
 
-	public static BlockPresenter<InfestedBlock> infestedDeepslate(Block host, SoundType soundType) {
+	public static BlockPresenter<InfestedBlock> infestedDeepslate(Block host, ResourceKey<BlockSoundSet> soundSet) {
 		return REGISTRANT.registerAndPresent(
 			p -> new InfestedBlock(host, p),
 			BlockBehaviour.Properties.of()
 				.mapColor(MapColor.DEEPSLATE)
-				.sound(soundType)
+				.sound(soundSet)
 		);
     }
 
